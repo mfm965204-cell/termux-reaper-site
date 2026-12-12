@@ -217,11 +217,11 @@
    CONFIG — change these three values if your repo differs.
    --------------------------------------------------------------- */
 const CONFIG = {
-  owner: "mfm965204-cell",
-  repo: "termux-reaper",
+  owner: "termuxreaper",
+  repo: "repo",
   branch: "main"
 };
-const BUILD = { version: "1.0.0", date: "2026-12-12" };
+const BUILD = { version: "1.1.0", date: "2026-12-12" };
 
 /* Package data. Add an object here to list another package.
    `depends` and `homepage` come straight from the DEBIAN/control file. */
@@ -248,6 +248,11 @@ const PACKAGES = [
 
 /* ---------------- setup ---------------- */
 const RAW = `https://raw.githubusercontent.com/${CONFIG.owner}/${CONFIG.repo}/${CONFIG.branch}`;
+
+/* Package list published by the repo's "Refresh package list JSON" workflow.
+   Add ?data=<url> to the page URL to point it somewhere else while testing. */
+const DATA_URL = new URLSearchParams(location.search).get("data")
+  || `${RAW}/assets/packages.json`;
 const REPO_URL = `https://github.com/${CONFIG.owner}/${CONFIG.repo}`;
 
 const $ = (sel) => document.querySelector(sel);
@@ -312,7 +317,6 @@ const chips = $("#chips");
 let activeSection = "all";
 let query = "";
 
-const sections = [...new Set(PACKAGES.map(p => p.section))].sort();
 const LABEL = { ai: "AI", android: "Android" };
 
 function makeChip(value, text) {
@@ -330,11 +334,15 @@ function makeChip(value, text) {
   return b;
 }
 
-chips.appendChild(makeChip("all", `All (${PACKAGES.length})`));
-sections.forEach(s => {
-  const n = PACKAGES.filter(p => p.section === s).length;
-  chips.appendChild(makeChip(s, `${LABEL[s] || s} (${n})`));
-});
+function buildChips() {
+  chips.textContent = "";
+  chips.appendChild(makeChip("all", `All (${PACKAGES.length})`));
+  [...new Set(PACKAGES.map(p => p.section))].sort().forEach(s => {
+    const n = PACKAGES.filter(p => p.section === s).length;
+    chips.appendChild(makeChip(s, `${LABEL[s] || s} (${n})`));
+  });
+}
+buildChips();
 
 function pkgCard(p) {
   const el = document.createElement("article");
@@ -407,6 +415,36 @@ function render() {
 
 $("#q").addEventListener("input", (e) => { query = e.target.value; render(); });
 render();
+
+/* Pull the live list from the repository; keep the built-in copy if it fails. */
+async function loadRemote() {
+  try {
+    const res = await fetch(DATA_URL, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!Array.isArray(data) || !data.length) throw new Error("empty package list");
+
+    PACKAGES.length = 0;
+    data.forEach(p => {
+      if (!p || !p.name) return;
+      PACKAGES.push({
+        name: p.name,
+        version: p.version || "",
+        section: (p.section || "other").toLowerCase(),
+        title: p.title || p.name,
+        description: p.description || "",
+        depends: p.depends || "",
+        homepage: p.homepage || ""
+      });
+    });
+    $("#pkg-count").textContent = `${PACKAGES.length} package${PACKAGES.length === 1 ? "" : "s"}`;
+    buildChips();
+    render();
+  } catch (e) {
+    console.warn("Live package list not loaded, showing the built-in copy:", e.message);
+  }
+}
+loadRemote();
 </script>
 </body>
 </html>
