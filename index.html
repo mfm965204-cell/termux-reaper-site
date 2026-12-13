@@ -222,7 +222,7 @@ const CONFIG = {
   repo: "termux-reaper",
   branch: "main"
 };
-const BUILD = { version: "1.3.0", date: "2026-12-12" };
+const BUILD = { version: "1.4.0", date: "2026-12-13" };
 
 /* Package data. Add an object here to list another package.
    `depends` and `homepage` come straight from the DEBIAN/control file. */
@@ -631,6 +631,15 @@ const PACKAGES = [
     description: "gau (getallurls) fetches known URLs from AlienVault's Open Threat Exchange, the Wayback Machine, Common Crawl and URLScan for any given domain. Inspired by Tomnomnom's waybackurls.",
     depends: "curl, golang, tar, gzip",
     homepage: "https://github.com/lc/gau"
+  },
+  {
+    name: "gemini-cli",
+    version: "0.73.0",
+    section: "ai",
+    title: "Gemini AI agent in the terminal",
+    description: "Gemini CLI brings Google's Gemini models to the terminal as an open-source agent: large context window, built-in tools for file and shell work, and MCP support. Installed from npm with a pinned version.",
+    depends: "nodejs, npm, git, ripgrep",
+    homepage: "https://github.com/google-gemini/gemini-cli"
   },
   {
     name: "getsploit",
@@ -1155,6 +1164,15 @@ const PACKAGES = [
     homepage: "https://github.com/carlospolop/PEASS-ng"
   },
   {
+    name: "pedit",
+    version: "3.1",
+    section: "editors",
+    title: "Calm terminal code editor for learning Python",
+    description: "pedit is a small terminal editor built for Termux on Android: line numbers, Python syntax colours, jedi autocomplete, auto-indent and auto-closing brackets, one key to run the file with real input() support, and an Esc command menu that needs no modifier key. Three low-glare themes.",
+    depends: "python, python-pip, termux-tools",
+    homepage: "https://github.com/mfm965204-cell/termux-reaper"
+  },
+  {
     name: "phishmailer",
     version: "2.2",
     section: "security",
@@ -1234,6 +1252,15 @@ const PACKAGES = [
     description: "PublicEye is a comprehensive OSINT tool that provides various information lookup services including phone numbers, email addresses, IP addresses, company domains, timezone data, and holiday information using AbstractAPI services.",
     depends: "curl, jq, gum",
     homepage: "https://github.com/Anon4You/publiceye"
+  },
+  {
+    name: "qwen-code",
+    version: "0.29.10",
+    section: "ai",
+    title: "Qwen AI coding agent for the terminal",
+    description: "Qwen Code is an open-source agent harness for the terminal: subagents, persistent memory, MCP servers, plan mode and multi-provider support. Speaks OpenAI, Anthropic, Gemini and Qwen APIs. Installed from npm with a pinned version.",
+    depends: "nodejs, npm, git, ripgrep",
+    homepage: "https://github.com/QwenLM/qwen-code"
   },
   {
     name: "ransomux",
