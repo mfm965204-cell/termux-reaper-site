@@ -236,7 +236,7 @@ const CONFIG = {
   repo: "termux-reaper",
   branch: "main"
 };
-const BUILD = { version: "1.5.0", date: "2026-12-15" };
+const BUILD = { version: "1.6.0", date: "2026-12-15" };
 
 /* Package data. Add an object here to list another package.
    `depends` and `homepage` come straight from the DEBIAN/control file. */
@@ -564,6 +564,15 @@ const PACKAGES = [
     description: "error-dex2c converts selected Dalvik methods of an Android APK into native JNI C++ code, replaces their DEX bodies with native stubs, then repacks and signs the APK. Ships the CLI jar plus the error-dex2c wrapper. Requires Java 17, the Android NDK and cmake.",
     depends: "openjdk-17, cmake, ninja, android-ndk",
     homepage: ""
+  },
+  {
+    name: "errorlang",
+    version: "0.2.0",
+    section: "devel",
+    title: "A small programming language with a big error box",
+    description: "Errorlang is a tree-walk language with a loader, lexer, parser and interpreter that share one structured error format, so a mistake comes back as a single box pointing at the exact character. It ships a standard library for files, time, JSON, HTTP, OS calls and maths, a REPL, a --check mode and runnable examples.",
+    depends: "python, ca-certificates",
+    homepage: "https://github.com/mfm965204-cell/termux-reaper"
   },
   {
     name: "evilginx",
