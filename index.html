@@ -187,6 +187,20 @@
         </div>
       </div>
     </div>
+
+    <div class="card" style="margin-top:14px">
+      <p class="step-n">3. OR USE THE REAPER COMMAND</p>
+      <p class="sub">The setup script also installs <code>reaper</code>, a small helper that reads the same package index. It tells you what a package is before you install it.</p>
+      <div class="cmd">
+        <code id="info-cmd">reaper info pedit</code>
+        <button class="copy" data-copy="info-cmd" aria-label="Copy reaper info command">Copy</button>
+      </div>
+      <div class="cmd" style="margin-top:8px">
+        <code id="install-cmd">reaper install pedit</code>
+        <button class="copy" data-copy="install-cmd" aria-label="Copy reaper install command">Copy</button>
+      </div>
+      <p class="sub" style="margin:10px 0 0">Also <code>reaper list</code> for every package, <code>reaper search osint</code> to search names and descriptions, and <code>reaper update</code> to refresh the index.</p>
+    </div>
   </section>
 
   <section id="packages">
@@ -222,7 +236,7 @@ const CONFIG = {
   repo: "termux-reaper",
   branch: "main"
 };
-const BUILD = { version: "1.4.0", date: "2026-12-13" };
+const BUILD = { version: "1.5.0", date: "2026-12-15" };
 
 /* Package data. Add an object here to list another package.
    `depends` and `homepage` come straight from the DEBIAN/control file. */
