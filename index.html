@@ -236,7 +236,7 @@ const CONFIG = {
   repo: "termux-reaper",
   branch: "main"
 };
-const BUILD = { version: "2.0.0", date: "2026-12-16" };
+const BUILD = { version: "2.1.0", date: "2026-12-16" };
 
 /* Package data. Add an object here to list another package.
    `depends` and `homepage` come straight from the DEBIAN/control file. */
@@ -567,10 +567,10 @@ const PACKAGES = [
   },
   {
     name: "errorlang",
-    version: "2.3.1",
+    version: "3.0.0",
     section: "devel",
     title: "A small programming language with a big error box",
-    description: "Errorlang compiles to bytecode and runs it on its own VM, with a second Python-codegen engine for speed, and it can build a standalone native executable that needs no Python at run time. A library system (errorlang lib new/install/list/remove), a standard library for files, time, JSON, HTTP, OS calls and maths, a file sandbox, a REPL, --check, --bytecode and --ast modes, examples in English and Urdu, benchmarks, and both keyword sets: fn/give/show or def/return/print.",
+    description: "Errorlang v3.0 runs on a fast Python-codegen engine by default, keeps its bytecode VM and native x86-64 backend, and grows a second library layer: text, fehrist (lists), naqsha (maps), regex, csv, hash, unicode, stats, log, cli, decimal, sqlite, archive and bench, about 120 functions. Hinglish keyword aliases (rakho, amal, dikhao, jabtak, dohrao) sit beside fn/give/show and def/return/print, with a file sandbox, REPL, --check/--bytecode/--ast, English and Urdu examples, and a library system.",
     depends: "python, ca-certificates",
     homepage: "https://github.com/mfm965204-cell/termux-reaper"
   },
